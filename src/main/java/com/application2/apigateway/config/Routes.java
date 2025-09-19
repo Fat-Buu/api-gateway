@@ -12,6 +12,7 @@ import static org.springframework.web.servlet.function.RequestPredicates.path;
 
 @Configuration(proxyBeanMethods = false)
 public class Routes {
+
     @Bean
     public RouterFunction<ServerResponse> backendJavaServiceRoute() {
         return route("backend-java")
