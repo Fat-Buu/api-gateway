@@ -1,0 +1,16 @@
+spring.application.name: api-gateway
+server.port: 9000
+
+spring:
+  cloud:
+    gateway:
+      server:
+        webmvc:
+          routes:
+            - id: backend-java
+              uri: http://localhost:30000
+              predicates:
+                - Path=/application-2/backend-java/**
+              filters:
+                - RewritePath=/application-2/backend-java/, /backend-java/
+                - AddRequestHeader=X-Backend, Java
