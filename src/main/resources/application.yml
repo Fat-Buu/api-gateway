@@ -8,7 +8,7 @@ spring:
         webmvc:
           routes:
             - id: backend-java
-              uri: http://localhost:30000
+              uri: http://backend-service:8080
               predicates:
                 - Path=/application-2/backend-java/**
               filters:
