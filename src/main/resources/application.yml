@@ -1,16 +1,26 @@
 spring.application.name: api-gateway
 server.port: 9000
 
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health, info
+  endpoint:
+    health:
+      probes:
+        enabled: true
+
 spring:
   cloud:
     gateway:
       server:
         webmvc:
           routes:
-            - id: backend-java
-              uri: http://backend-service:8080
+            - id: ${ROUTE_ID_BACKEND:backend-java}
+              uri: ${ROUTE_URI_BACKEND:http://backend-service:8080}
               predicates:
-                - Path=/application-2/backend-java/**
+                - Path=${ROUTE_PATH_BACKEND:/application-2/backend-java/**}
               filters:
                 - RewritePath=/application-2/backend-java/, /backend-java/
                 - AddRequestHeader=X-Backend, Java
