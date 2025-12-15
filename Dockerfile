@@ -1,4 +1,4 @@
-FROM openjdk:25-jdk
+FROM amazoncorretto:25-alpine
 
 WORKDIR /app
 
